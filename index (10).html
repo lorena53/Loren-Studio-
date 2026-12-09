@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Loren Studio · Nail Designer</title>
+<meta name="description" content="Loren Studio: alongamento, banho em gel e cuidados para as suas unhas, com elegância e delicadeza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#3b2a5a;--roxo2:#55407f;--lilas:#cbbbe9;--lav:#ece7f6;--bg:#fbf9fe;--txt:#2e2740;--mudo:#7a7388;--linha:#e6e0f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.7 Inter,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;color:var(--roxo);line-height:1.2;margin:0}
+header{text-align:center;padding:44px 20px 18px}
+header h1{font-size:40px;letter-spacing:.02em}
+header p{margin:6px 0 0;color:var(--mudo);font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 14px;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);position:sticky;top:0;background:rgba(251,249,254,.95);backdrop-filter:blur(6px);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;padding:9px 14px;border-radius:999px;color:var(--mudo);text-decoration:none;font-size:14px;font-weight:500}
+nav a.on{background:var(--lav);color:var(--roxo)}
+main{max-width:680px;margin:0 auto;padding:38px 22px 70px}
+main h2{font-size:32px;margin:30px 0 12px}
+main h2:first-child{margin-top:0}
+main p{margin:0 0 16px}
+img{max-width:100%;border-radius:14px;margin:6px 0 18px;display:block}
+.btn{display:inline-block;background:var(--roxo);color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:500;margin:0 8px 10px 0}
+.btn.s{background:var(--lav);color:var(--roxo)}
+.grp{margin:30px 0 8px;font-size:24px}
+.pr{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--linha)}
+.pr small{display:block;color:var(--mudo);line-height:1.4}
+.pr b{font-weight:500;color:var(--roxo);white-space:nowrap}
+.promo{border:1px solid var(--linha);border-radius:16px;padding:18px;margin:0 0 16px;background:#fff}
+.promo del{color:var(--mudo)}
+.aviso{background:var(--lav);border-radius:14px;padding:16px 18px;margin:0 0 20px;font-size:15px}
+.mudo{color:var(--mudo)}
+label{display:block;font-size:14px;color:var(--mudo);margin:16px 0 6px}input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid var(--linha);border-radius:10px;background:#fff;color:var(--txt)}textarea{min-height:90px}label.chk{display:flex;gap:10px;align-items:flex-start;color:var(--txt)}label.chk input{width:auto;margin-top:5px}.err{background:#f6e1e0;color:#a83b38;border-radius:10px;padding:10px 12px;margin:14px 0}.ok{background:#dff1e8;color:#2f7d5b;border-radius:10px;padding:14px;margin:14px 0}button.btn{border:0;font:inherit;cursor:pointer}button.btn:disabled{opacity:.45;cursor:not-allowed}.opt{border:1px solid var(--linha);border-radius:12px;padding:10px 14px;background:#fff;font:inherit;cursor:pointer;color:var(--txt);margin:0 6px 8px 0}.opt.on{background:var(--roxo);color:#fff;border-color:var(--roxo)}.sv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--linha)}.sv small{display:block;color:var(--mudo);line-height:1.4}.tot{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--roxo);margin:14px 0}
+footer{text-align:center;color:var(--mudo);font-size:13px;padding:0 20px 40px}
+:focus-visible{outline:2px solid var(--roxo2);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Loren Studio</h1><p>Nail designer</p></header>
+<nav id="nav"></nav>
+<main id="main"><p class="mudo">Carregando…</p></main>
+<footer>© Loren Studio</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>')</script>
+<script>
+if(typeof supabase==='undefined'){document.getElementById('main').innerHTML='<p>Não foi possível carregar o site agora. Verifique a conexão e tente de novo.</p>';throw new Error('supabase indisponível');}
+const sb=supabase.createClient('https://ikfcvsvxugyazcufnuzu.supabase.co','sb_publishable_3dAc8NT_nkYS2cNU1hMKBw_7dE-5c5E');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const okUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+let D={pages:[],cfg:{},svc:[],promo:[]};
+
+function blocks(bs){return (bs||[]).map(b=>b.t==='titulo'?`<h2>${esc(b.v)}</h2>`:b.t==='texto'?`<p style="white-space:pre-wrap">${esc(b.v)}</p>`:b.t==='imagem'&&/^https?:/.test(b.v||'')?`<img src="${esc(b.v)}" alt="" loading="lazy">`:b.t==='botao'?`<p><a class="btn" href="${esc(okUrl(b.url))}" target="_blank" rel="noopener">${esc(b.v)}</a></p>`:'').join('')}
+const wa=m=>D.cfg.whatsapp?`https://wa.me/${esc(D.cfg.whatsapp)}?text=${encodeURIComponent(m||'')}`:'#';
+
+function precos(){
+ const G=[['Alongamentos',['alongamento']],['Outros procedimentos',['gel','nail_art']],['Adicionais de cutilagem',['adicional']]];
+ return G.map(([t,tp])=>{const l=D.svc.filter(s=>tp.includes(s.tipo));return l.length?`<h3 class="grp">${t}</h3>`+l.map(s=>`<div class="pr"><div>${esc(s.nome)}${s.descricao?`<small>${esc(s.descricao)}</small>`:''}</div><b>${money(s.preco_centavos)}</b></div>`).join(''):''}).join('')||'<p class="mudo">Tabela de preços em atualização.</p>';
+}
+function promos(){
+ return D.promo.map(p=>{const img=p.imagem_caminho?(/^https?:/.test(p.imagem_caminho)?p.imagem_caminho:sb.storage.from('site-publico').getPublicUrl(p.imagem_caminho).data.publicUrl):'';
+  return `<div class="promo">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<h3>${esc(p.nome)}</h3><p>${esc(p.descricao||'')}</p><p>${p.valor_original_centavos?`<del>${money(p.valor_original_centavos)}</del> `:''}${p.valor_promocional_centavos!=null?`<b>${money(p.valor_promocional_centavos)}</b>`:''}</p>${p.condicoes?`<p class="mudo">${esc(p.condicoes)}</p>`:''}${p.fim?`<p class="mudo">Válida até ${new Date(p.fim+'T00:00').toLocaleDateString('pt-BR')}</p>`:''}</div>`}).join('')||'<p class="mudo">Nenhuma promoção no momento. Volte em breve.</p>';
+}
+function contato(){
+ const c=D.cfg,n=c.whatsapp||'';
+ return `<p>${n?`WhatsApp: <strong>+${esc(n.slice(0,2))} ${esc(n.slice(2,4))} ${esc(n.slice(4,-4))}-${esc(n.slice(-4))}</strong>`:'Contato em atualização.'}</p>
+ <p><a class="btn" href="${wa(c.msg_whatsapp_agendar)}" target="_blank" rel="noopener">Agendar horário</a>
+ <a class="btn s" href="${wa(c.msg_whatsapp_parceria)}" target="_blank" rel="noopener">Divulgações e parcerias</a>
+ <a class="btn s" href="${wa(c.msg_whatsapp_modelo)}" target="_blank" rel="noopener">Candidatar-se a modelo</a></p>`;
+}
+function modelo(){
+ return `<div class="aviso"><strong>Valor especial para modelos: ${money(Number(D.cfg.valor_modelo_centavos||6000))}</strong><br>Nenhuma modelo é aceita sem o envio do formulário de candidatura e a análise da nossa equipe. O contrato deve ser assinado na primeira visita ao estúdio.</div>
+ <p><a class="btn" href="${wa(D.cfg.msg_whatsapp_modelo)}" target="_blank" rel="noopener">Pedir o formulário pelo WhatsApp</a></p>`;
+}
+function render(){
+ if(location.hash.startsWith('#c-')){clienteForm(location.hash.slice(3));return;}
+ if(location.hash.startsWith('#m-')){modeloForm(location.hash.slice(3));return;}
+ const slug=location.hash.slice(1)||(D.pages[0]&&D.pages[0].slug);
+ const p=D.pages.find(x=>x.slug===slug)||D.pages[0];
+ $nav.innerHTML=D.pages.map(x=>`<a href="#${esc(x.slug)}" class="${x===p?'on':''}">${esc(x.titulo)}</a>`).join('');
+ if(!p){$main.innerHTML='<p class="mudo">Site em construção.</p>';return;}
+ const bs=p.publicado&&p.publicado.blocos;
+ let h=`<h2>${esc(p.titulo)}</h2>`+blocks(bs);
+ if(p.slug==='tabela-de-precos')h+=precos();
+ else if(p.slug==='promocoes')h+=promos();
+ else if(p.slug==='contato')h+=contato();
+ else if(p.slug==='seja-nossa-modelo')h+=modelo();
+ else if(!(bs&&bs.length))h+='<p class="mudo">Conteúdo em breve.</p>';
+ $main.innerHTML=h;window.scrollTo(0,0);
+}
+const $nav=document.getElementById('nav'),$main=document.getElementById('main');
+async function load(){
+ try{
+ const lim=new Promise((_,r)=>setTimeout(()=>r(new Error('tempo')),15000));
+ const [pg,st,sv,pr]=await Promise.race([lim,Promise.all([
+  sb.from('site_pages').select('slug,titulo,ordem,publicado').eq('publicada',true).order('ordem'),
+  sb.from('settings').select('chave,valor'),
+  sb.from('services').select('nome,tipo,descricao,preco_centavos').eq('ativo',true).order('ordem'),
+  sb.from('promotions').select('*')])]);
+ if(pg.error){$main.innerHTML='<p>Não foi possível carregar o site agora. Tente novamente em instantes.</p>';return;}
+ D.pages=pg.data||[];(st.data||[]).forEach(r=>D.cfg[r.chave]=r.valor);D.svc=sv.data||[];D.promo=pr.data||[];
+ render();
+ }catch(e){$main.innerHTML='<p>Não foi possível carregar o site agora. Tente novamente em instantes.</p>';}
+}
+
+const hdr=h=>{$main.innerHTML=h;window.scrollTo(0,0)};
+function shrink(f){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};img.onerror=rej;img.src=u})}
+async function modeloForm(tok){
+ $nav.innerHTML='';
+ const {data:ok}=await sb.rpc('model_link_ok',{p_token:tok});
+ if(!ok)return hdr('<h2>Link indisponível</h2><p>Este link já foi usado, expirou ou não é válido. Peça um novo link pelo WhatsApp do Loren Studio.</p>');
+ const Q=[['q1','Você tem inflamação, fungo ou bactéria nas unhas atualmente?'],['q2','Você tem sensibilidade, dor ou irritação nas unhas ou ao redor delas?']];
+ const CG=['Não tenho nenhuma doença congênita nas unhas','Unhas ausentes ou muito pouco desenvolvidas (anoníquia/hiponíquia)','Unhas muito grossas e espessas desde a infância (paquioníquia congênita)','Unhas em formato de colher (coiloníquia)','Unhas esbranquiçadas desde o nascimento (leuconíquia)','Unhas muito curvas nas laterais, em formato de pinça','Unhas curtas e largas (braquioníquia)','Síndrome unha-patela','Outra'];
+ hdr(`<h2>Candidatura a modelo</h2><p>Responda com sinceridade. Suas informações e fotos ficam protegidas e só a equipe do Loren Studio tem acesso.</p>
+ <label>Nome completo</label><input id="f-nome" autocomplete="name">
+ ${Q.map(([i,t])=>`<label>${t}</label><select id="f-${i}"><option value="">Escolha</option><option value="n">Não</option><option value="s">Sim</option></select>`).join('')}
+ <label>Você tem alguma doença congênita relacionada às unhas? Marque todas que se aplicam.</label>
+ ${CG.map(c=>`<label class="chk" style="margin:8px 0"><input type="checkbox" class="cg" value="${c}"><span>${c}</span></label>`).join('')}
+ <input id="f-outra" placeholder="Se marcou Outra, descreva aqui" maxlength="200" style="margin-top:6px">
+ <label>Quer contar mais alguma coisa sobre as suas unhas? (opcional)</label><textarea id="f-obs" maxlength="500"></textarea>
+ <label class="chk"><input type="checkbox" id="f-ok"><span>Autorizo o Loren Studio a usar meus dados e as fotos das minhas unhas somente para avaliar a minha candidatura, conforme a LGPD.</span></label>
+ <div id="f-err"></div><p><button class="btn" id="f-go">Continuar</button></p>`);
+ const E=m=>document.getElementById('f-err').innerHTML=m?`<div class="err">${m}</div>`:'';
+ const V=i=>document.getElementById(i).value;
+ document.getElementById('f-go').onclick=async function(){
+  E('');const nome=V('f-nome').trim();
+  const cg=[...document.querySelectorAll('.cg:checked')].map(x=>x.value),none=cg[0]===CG[0];
+  if(!cg.length)return E('Marque as opções sobre doença congênita nas unhas (ou "Não tenho nenhuma").');
+  if(cg.includes('Outra')&&!V('f-outra').trim())return E('Descreva a outra condição.');
+  const cgtxt=none?'':cg.map(c=>c==='Outra'?'Outra: '+V('f-outra').trim():c).join('; ');
+  if(nome.length<3||Q.some(([i])=>!V('f-'+i))||!document.getElementById('f-ok').checked)return E('Preencha o nome, responda todas as perguntas e marque a autorização.');
+  if(Q.some(([i])=>V('f-'+i)==='s'))return hdr('<h2>Obrigada pelo interesse!</h2><p>Por causa das informações que você nos passou, não conseguimos seguir com a candidatura neste momento. Nada do que você respondeu foi guardado.</p>');
+  this.disabled=true;
+  const {data,error}=await sb.rpc('model_submit',{p_token:tok,p_nome:nome,p_inflamacao:false,p_sensibilidade:false,p_congenitas:cgtxt,p_obs:V('f-obs'),p_consent:true});
+  if(error||!data||!data.ok){this.disabled=false;return E('Não foi possível enviar. Confira os dados ou peça um novo link.');}
+  fotos(data.upload_code);
+ };
+}
+document.addEventListener('change',e=>{const el=e.target;if(!el.classList||!el.classList.contains('cg'))return;const all=[...document.querySelectorAll('.cg')];if(el.checked){if(el===all[0])all.slice(1).forEach(x=>x.checked=false);else all[0].checked=false;}});
+function fotos(code){
+ hdr(`<h2>Quase lá!</h2><p>Envie de 1 a 3 fotos das suas mãos e unhas, com boa luz.</p><input type="file" id="f-fotos" accept="image/*" multiple><div id="f-err"></div><p><button class="btn" id="f-env">Enviar fotos</button></p>`);
+ document.getElementById('f-env').onclick=async function(){
+  const fs=[...document.getElementById('f-fotos').files],box=document.getElementById('f-err');
+  if(fs.length<1||fs.length>3)return box.innerHTML='<div class="err">Escolha de 1 a 3 fotos.</div>';
+  this.disabled=true;this.textContent='Enviando…';
+  try{
+   for(let i=0;i<fs.length;i++){
+    const b=await shrink(fs[i]),path=`${code}/${Date.now()}-${i}.jpg`;
+    const u=await sb.storage.from('fotos-privadas').upload(path,b,{contentType:'image/jpeg'});if(u.error)throw 0;
+    const r=await sb.rpc('model_add_photo',{p_code:code,p_path:path});if(r.error||!r.data)throw 0;
+   }
+   hdr('<h2>Recebido!</h2><div class="ok">Sua candidatura foi enviada e será analisada. Entraremos em contato pelo WhatsApp.</div>');
+  }catch(e){this.disabled=false;this.textContent='Enviar fotos';box.innerHTML='<div class="err">Não foi possível enviar as fotos. Tente de novo.</div>';}
+ };
+}
+
+const TZ='America/Sao_Paulo';
+const fh=i=>new Date(i).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
+const fd=i=>new Date(i).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',timeZone:TZ});
+const fdd=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+async function clienteForm(tok){
+ $nav.innerHTML='';
+ const {data:ok}=await sb.rpc('client_link_ok',{p_token:tok});
+ if(!ok)return hdr('<h2>Link indisponível</h2><p>Este link já foi usado, expirou ou não é válido. Peça um novo link pelo WhatsApp do Loren Studio.</p>');
+ const {data:sv0}=await sb.from('services').select('id,nome,descricao,preco_centavos,duracao_min').eq('ativo',true).order('ordem');
+ const sv=sv0||[],C={nome:'',sob:'',cart:[],dia:null,hora:null,forma:'presencial',pix:''};
+ const dur=()=>C.cart.reduce((t,id)=>t+sv.find(x=>x.id===id).duracao_min,0);
+ const tot=()=>C.cart.reduce((t,id)=>t+sv.find(x=>x.id===id).preco_centavos,0);
+ const set=(h,top)=>{$main.innerHTML=h;if(top)window.scrollTo(0,0)};
+ const err=m=>{const e=document.getElementById('c-err');if(e)e.innerHTML=m?`<div class="err">${m}</div>`:''};
+ const steps='<p class="mudo" style="font-size:14px">Passo ';
+ function p1(){
+  set(`<h2>Agende seu horário</h2><p>Olá! Vamos começar com o seu nome.</p>${steps}1 de 4</p>
+  <label>Nome</label><input id="c-n" autocomplete="given-name" value="${esc(C.nome)}"><label>Sobrenome</label><input id="c-s" autocomplete="family-name" value="${esc(C.sob)}">
+  <div id="c-err"></div><p><button class="btn" id="c-go">Continuar</button></p>`,1);
+  document.getElementById('c-go').onclick=()=>{C.nome=document.getElementById('c-n').value.trim();C.sob=document.getElementById('c-s').value.trim();
+   if(C.nome.length<2||C.sob.length<2)return err('Informe nome e sobrenome.');p2();};
+ }
+ function p2(top=1){
+  set(`<h2>Escolha os procedimentos</h2>${steps}2 de 4</p>
+  ${sv.map(x=>`<div class="sv"><div>${esc(x.nome)}${x.descricao?`<small>${esc(x.descricao)}</small>`:''}<small>${money(x.preco_centavos)}</small></div><button class="opt ${C.cart.includes(x.id)?'on':''}" data-id="${x.id}">${C.cart.includes(x.id)?'Remover':'Adicionar'}</button></div>`).join('')||'<p class="mudo">Nenhum procedimento disponível no momento.</p>'}
+  <div class="tot">Total: ${money(tot())}</div><div id="c-err"></div>
+  <p><button class="btn s" id="c-bk">Voltar</button> <button class="btn" id="c-go">Continuar</button></p>`,top);
+  $main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const id=b.dataset.id;C.cart=C.cart.includes(id)?C.cart.filter(x=>x!==id):[...C.cart,id];C.dia=C.hora=null;const y=window.scrollY;p2(0);window.scrollTo(0,y);});
+  document.getElementById('c-bk').onclick=p1;
+  document.getElementById('c-go').onclick=()=>{if(dur()<=0)return err('Escolha ao menos um procedimento (as cutilagens são adicionais).');p3();};
+ }
+ async function p3(){
+  set(`<h2>Escolha o dia e o horário</h2>${steps}3 de 4</p><p class="mudo">Buscando dias disponíveis…</p>`,1);
+  const {data:days}=await sb.rpc('booking_days',{p_token:tok,p_dur:dur()});
+  const L=days||[];
+  set(`<h2>Escolha o dia e o horário</h2>${steps}3 de 4</p>
+  ${L.length?`<label>Dia</label><div id="c-days">${L.map(d=>`<button class="opt ${C.dia===d?'on':''}" data-d="${d}">${fdd(d)}</button>`).join('')}</div><label>Horário</label><div id="c-hs" class="mudo">Escolha um dia.</div>`:'<p>No momento não há horários disponíveis. Fale com o Loren Studio pelo WhatsApp.</p>'}
+  <div id="c-err"></div><p><button class="btn s" id="c-bk">Voltar</button> <button class="btn" id="c-go" ${C.hora?'':'disabled'}>Continuar</button></p>`);
+  document.getElementById('c-bk').onclick=()=>p2();
+  document.getElementById('c-go').onclick=p4;
+  const showH=async d=>{C.dia=d;C.hora=null;document.getElementById('c-go').disabled=true;
+   document.querySelectorAll('#c-days .opt').forEach(b=>b.classList.toggle('on',b.dataset.d===d));
+   const box=document.getElementById('c-hs');box.textContent='Buscando…';
+   const {data:hs}=await sb.rpc('booking_slots',{p_token:tok,p_date:d,p_dur:dur()});
+   box.className='';box.innerHTML=(hs||[]).map(h=>`<button class="opt" data-h="${h}">${fh(h)}</button>`).join('')||'<span class="mudo">Sem horários neste dia.</span>';
+   box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{C.hora=b.dataset.h;box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('c-go').disabled=false;});};
+  document.querySelectorAll('#c-days .opt').forEach(b=>b.onclick=()=>showH(b.dataset.d));
+  if(C.dia&&L.includes(C.dia))showH(C.dia);
+ }
+ function p4(){
+  set(`<h2>Pagamento</h2>${steps}4 de 4</p>
+  <div class="aviso"><strong>${fd(C.hora)}, às ${fh(C.hora)}</strong><br>${C.cart.map(id=>esc(sv.find(x=>x.id===id).nome)).join(' + ')}<br><strong>Total: ${money(tot())}</strong></div>
+  <label>Como você prefere pagar?</label>
+  <button class="opt ${C.forma==='pix'?'on':''}" data-f="pix">Pix antecipado (valor total)</button><button class="opt ${C.forma==='presencial'?'on':''}" data-f="presencial">Pagar no atendimento</button>
+  <div id="c-px" style="display:${C.forma==='pix'?'block':'none'}"><p class="mudo">Ao finalizar, mostramos a chave Pix. Seu horário fica reservado por 2 horas aguardando a confirmação do pagamento.</p>
+  <label>Nome da conta Pix que fará o pagamento</label><input id="c-pn" value="${esc(C.pix)}"></div>
+  <div id="c-err"></div><p><button class="btn s" id="c-bk">Voltar</button> <button class="btn" id="c-go">Finalizar solicitação</button></p>`,1);
+  $main.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{C.forma=b.dataset.f;$main.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('c-px').style.display=C.forma==='pix'?'block':'none';});
+  document.getElementById('c-bk').onclick=p3;
+  document.getElementById('c-go').onclick=async function(){
+   C.pix=document.getElementById('c-pn').value.trim();
+   if(C.forma==='pix'&&C.pix.length<3)return err('Informe o nome da conta Pix que fará o pagamento.');
+   this.disabled=true;this.textContent='Enviando…';
+   const {data,error}=await sb.rpc('booking_submit',{p_token:tok,p_nome:C.nome,p_sobrenome:C.sob,p_service_ids:C.cart,p_inicio:C.hora,p_forma:C.forma,p_pix_remetente:C.forma==='pix'?C.pix:null});
+   this.disabled=false;this.textContent='Finalizar solicitação';
+   if(error||!data)return err('Não foi possível enviar agora. Tente de novo.');
+   if(!data.ok){
+    if(data.motivo==='ocupado'||data.motivo==='horario'){C.hora=null;alert('Esse horário acabou de ser ocupado. Escolha outro.');return p3();}
+    if(data.motivo==='link')return hdr('<h2>Link indisponível</h2><p>Este link já foi usado ou expirou. Peça um novo ao Loren Studio.</p>');
+    return err('Confira os dados e tente de novo.');}
+   fim(data);
+  };
+ }
+ function fim(r){
+  const px=r.pix||{};
+  set(`<h2>Solicitação recebida</h2><div class="ok"><strong>Seu horário ainda não está confirmado.</strong> A equipe do Loren Studio vai conferir as informações e confirmar pelo WhatsApp.</div>
+  <div class="aviso"><strong>${fd(r.inicio)}, às ${fh(r.inicio)}</strong><br>${C.cart.map(id=>esc(sv.find(x=>x.id===id).nome)).join(' + ')}<br>Total: <strong>${money(r.total)}</strong></div>
+  ${r.forma==='pix'?`<h3 class="grp">Pagamento por Pix</h3>${px.chave?`<p>Chave Pix: <strong id="c-ch">${esc(px.chave)}</strong> <button class="opt" id="c-cp">Copiar</button></p>${px.nome?`<p>Nome da conta: <strong>${esc(px.nome)}</strong></p>`:''}${px.instrucoes?`<p style="white-space:pre-wrap">${esc(px.instrucoes)}</p>`:''}`:'<p>O Loren Studio vai te enviar os dados do Pix pelo WhatsApp.</p>'}<p class="mudo">Valor: ${money(r.total)}. Seu horário fica reservado até ${fh(r.reserva_ate)}. Se o pagamento não for confirmado até lá, o horário volta a ficar livre.</p>`:'<p>O pagamento será feito no atendimento.</p>'}`,1);
+  const cp=document.getElementById('c-cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(px.chave);cp.textContent='Copiado!';}catch(e){}};
+ }
+ p1();
+}
+window.addEventListener('hashchange',render);
+load();
+</script>
+</body>
+</html>
