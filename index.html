@@ -55,28 +55,28 @@ const okUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
 let D={pages:[],cfg:{},svc:[],promo:[]};
 
 function blocks(bs){return (bs||[]).map(b=>b.t==='titulo'?`<h2>${esc(b.v)}</h2>`:b.t==='texto'?`<p style="white-space:pre-wrap">${esc(b.v)}</p>`:b.t==='imagem'&&/^https?:/.test(b.v||'')?`<img src="${esc(b.v)}" alt="" loading="lazy">`:b.t==='botao'?`<p><a class="btn" href="${esc(okUrl(b.url))}" target="_blank" rel="noopener">${esc(b.v)}</a></p>`:'').join('')}
-const wa=m=>D.cfg.whatsapp?`https://wa.me/${esc(D.cfg.whatsapp)}?text=${encodeURIComponent(m||'')}`:'#';
 
-function precos(){
+
+
  const G=[['Alongamentos',['alongamento']],['Outros procedimentos',['gel','nail_art']],['Adicionais de cutilagem',['adicional']]];
  return G.map(([t,tp])=>{const l=D.svc.filter(s=>tp.includes(s.tipo));return l.length?`<h3 class="grp">${t}</h3>`+l.map(s=>`<div class="pr"><div>${esc(s.nome)}${s.descricao?`<small>${esc(s.descricao)}</small>`:''}</div><b>${money(s.preco_centavos)}</b></div>`).join(''):''}).join('')||'<p class="mudo">Tabela de preços em atualização.</p>';
 }
-function promos(){
+
  return D.promo.map(p=>{const img=p.imagem_caminho?(/^https?:/.test(p.imagem_caminho)?p.imagem_caminho:sb.storage.from('site-publico').getPublicUrl(p.imagem_caminho).data.publicUrl):'';
-  return `<div class="promo">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<h3>${esc(p.nome)}</h3><p>${esc(p.descricao||'')}</p><p>${p.valor_original_centavos?`<del>${money(p.valor_original_centavos)}</del> `:''}${p.valor_promocional_centavos!=null?`<b>${money(p.valor_promocional_centavos)}</b>`:''}</p>${p.condicoes?`<p class="mudo">${esc(p.condicoes)}</p>`:''}${p.fim?`<p class="mudo">Válida até ${new Date(p.fim+'T00:00').toLocaleDateString('pt-BR')}</p>`:''}</div>`}).join('')||'<p class="mudo">Nenhuma promoção no momento. Volte em breve.</p>';
+  return  `<div class="promo"> ${ img ? `<img src=" ${ esc ( img ) } " alt="" loading="lazy">` : '' } <h3> ${ esc ( p . nome ) } </h3><p> ${ esc ( p . descricao || '' ) } </p><p> ${ p . valor_original_centavos ? `<del> ${ dinheiro ( p . valor_original_centavos ) } </del> ` : '' } ${ p . valor_promocional_centavos != null ? `<b> ${ dinheiro ( p . valor_promocional_centavos ) } </b>` : '' } </p> ${ p . condições ? `<p class="mudo"> ${ esc ( p . condições ) } </p>` : '' } ${ p . fim ? `<p class="mudo">Válida até ${ new
 }
-function contato(){
- const c=D.cfg,n=c.whatsapp||'';
+função  contato ( ) {
+ const  c = D.cfg , n = c.whatsapp || ' ' ;​​​
  return `<p>${n?`WhatsApp: <strong>+${esc(n.slice(0,2))} ${esc(n.slice(2,4))} ${esc(n.slice(4,-4))}-${esc(n.slice(-4))}</strong>`:'Contato em atualização.'}</p>
- <p><a class="btn" href="${wa(c.msg_whatsapp_agendar)}" target="_blank" rel="noopener">Agendar horário</a>
- <a class="btn s" href="${wa(c.msg_whatsapp_parceria)}" target="_blank" rel="noopener">Divulgações e parcerias</a>
- <a class="btn s" href="${wa(c.msg_whatsapp_modelo)}" target="_blank" rel="noopener">Candidatar-se a modelo</a></p>`;
+
+
+
 }
-function modelo(){
+
  return `<div class="aviso"><strong>Valor especial para modelos: ${money(Number(D.cfg.valor_modelo_centavos||6000))}</strong><br>Nenhuma modelo é aceita sem o envio do formulário de candidatura e a análise da nossa equipe. O contrato deve ser assinado na primeira visita ao estúdio.</div>
- <p><a class="btn" href="${wa(D.cfg.msg_whatsapp_modelo)}" target="_blank" rel="noopener">Pedir o formulário pelo WhatsApp</a></p>`;
+
 }
-function render(){
+
  if(location.hash.startsWith('#m-')){modeloForm(location.hash.slice(3));return;}
  const slug=location.hash.slice(1)||(D.pages[0]&&D.pages[0].slug);
  const p=D.pages.find(x=>x.slug===slug)||D.pages[0];
